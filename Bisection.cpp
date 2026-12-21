@@ -48,3 +48,68 @@ int main()
 
     return 0;
 }
+
+
+/*
+//sin(x)=-exp(-x)+x/5
+
+#include<bits/stdc++.h>
+using namespace std;
+
+double f(double x){
+    return sin(x)+exp(-x)-x/5;
+}
+
+int main()
+{
+    cout<<fixed<<setprecision(7);
+    double a,b,xo,fa,fb,fo,e=0.000001;
+    cin>>a>>b;
+    fa=f(a); fb=f(b);
+
+    if(fa*fb>0){
+        cout<<"No Root Available!"<<endl;
+        return 0;
+    }
+
+    cout<<"_____________________________________________________________________________________________________________"<<endl;
+    cout<<"-------------------------------------------------------------------------------------------------------------"<<endl;
+    cout<<"No|         a|         b|      f(a)|       f(b)|        x0|      f(x0)| Sign|  Rel Error|  Interval|  Update"<<endl;
+    cout<<"_____________________________________________________________________________________________________________"<<endl;
+    cout<<"-------------------------------------------------------------------------------------------------------------"<<endl;
+
+    int i=1; double pre=a,in,error;
+    string up,sign,sp,s=" ";
+
+    while(1){
+        xo=(a+b)/2;
+        fo=f(xo);
+
+        in=b-a;
+        error=abs((xo-pre)/xo);
+
+        sign=(fo>0)? "+":"-";
+        sp=(fo>0)? " ":"";
+        up=(fa*fo<0)? "upper":"lower";
+        if(i>9) s="";
+
+        cout<<s<<i<<"| "<<a<<"| "<<b<<"| "<<fa<<"| "<<fb<<"| "<<xo<<"| "<<sp<<fo<<"|    "<<sign<<"|  "<<error<<"| "<<in<<"|  "<<up<<endl;
+        if(fo==0) break;
+        if(error<=e) break;
+
+        if(up=="upper"){
+            b=xo; fb=fo;
+        }
+        else{
+            a=xo; fa=fo;
+        }
+        pre=xo;
+        i++;
+    }
+    cout<<"Final Root (approx): "<<xo<<endl;
+    cout<<"Total Iterations: "<<i<<endl;
+
+    return 0;
+}
+
+*/
