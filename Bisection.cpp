@@ -68,7 +68,7 @@ int main()
     fa=f(a); fb=f(b);
 
     if(fa*fb>0){
-        cout<<"No Root Available!"<<endl;
+        cout<<"Invalid Interval!"<<endl;
         return 0;
     }
 
